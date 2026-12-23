@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' asool-media: data: blob:; media-src 'self' asool-media: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>oSooL — أصول للتسويق العقاري</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOGIN / FIRST RUN ============ -->
+<div id="login" class="login">
+  <div class="login-glow"></div>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="lc-brand">
+        <img src="img/logo-mark.png" alt="oSooL">
+        <div class="lc-brand-text">
+          <div class="lc-name">oSooL</div>
+          <div class="lc-sub2">أصول للتسويق العقاري</div>
+        </div>
+      </div>
+
+      <form id="login-form" class="lc-form" autocomplete="off">
+        <h2>تسجيل الدخول</h2>
+        <p class="lc-sub">ادخل بياناتك للوصول إلى الوحدات والمعاينات.</p>
+        <label class="fl"><span>اسم المستخدم</span><input id="login-user" data-testid="login-user" autocomplete="username"></label>
+        <label class="fl"><span>كلمة المرور</span><input id="login-pass" type="password" data-testid="login-pass" autocomplete="current-password"></label>
+        <div class="lc-row">
+          <label class="check"><input type="checkbox" id="login-remember" checked><span>تذكير على هذا الجهاز</span></label>
+          <button type="button" id="forgot-btn" class="link">نسيت كلمة المرور؟</button>
+        </div>
+        <button class="btn gold block" type="submit" data-testid="login-submit">دخول</button>
+        <div class="lc-err" id="login-err"></div>
+      </form>
+
+      <form id="setup-form" class="lc-form" hidden autocomplete="off">
+        <h2>إعداد أول مرة</h2>
+        <p class="lc-sub">حدّد اسم المستخدم وكلمة المرور. تُحفظ على هذا الجهاز فقط.</p>
+        <label class="fl"><span>اسم المستخدم</span><input id="setup-user" data-testid="setup-user"></label>
+        <label class="fl"><span>كلمة المرور</span><input id="setup-pass" type="password" data-testid="setup-pass"></label>
+        <label class="fl"><span>تأكيد كلمة المرور</span><input id="setup-pass2" type="password" data-testid="setup-pass2"></label>
+        <button class="btn gold block" type="submit" data-testid="setup-submit">إنشاء الحساب</button>
+        <div class="lc-err" id="setup-err"></div>
+      </form>
+
+      <div class="lc-foot">الإصدار <span id="ver">1.0</span> · جميع الحقوق محفوظة — oSooL · أصول للتسويق العقاري</div>
+    </div>
+
+    <div class="login-hero">
+      <div class="hero-tag">ميامي · المندرة · سموحة · سيدي بشر · العجمي · كليوباترا</div>
+      <h1>كل وحداتك<br>في سجل واحد</h1>
+      <p>منطقة، وحدة، صورة، مالك، عميل، ومعاينة — كلها في مكان واحد، على جهازك.</p>
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="shell" class="shell" hidden>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="img/logo-mark.png" alt="oSooL" class="brand-logo">
+      <div>
+        <div class="brand-name">oSooL</div>
+        <div class="brand-sub">أصول للتسويق العقاري</div>
+      </div>
+    </div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot">
+      <button class="side-btn" id="btn-folder" data-testid="btn-folder">
+        <span class="si"></span> مجلد البيانات
+      </button>
+      <button class="side-btn" id="btn-lock" data-testid="btn-lock">
+        <span class="si"></span> قفل التطبيق
+      </button>
+      <div class="side-ver">oSooL 1.1 · بيانات محلية</div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div class="search-box">
+        <span class="si-search"></span>
+        <input id="global-search" data-testid="global-search" placeholder="ابحث بالكود، المنطقة، اسم المالك، العميل، أو كلمة في الملاحظات…">
+        <button id="search-clear" class="search-clear" title="مسح">×</button>
+      </div>
+      <div class="top-right">
+        <button class="icon-btn" id="btn-add-quick" title="إضافة وحدة" data-testid="quick-add">+</button>
+        <div class="user-chip">
+          <div class="avatar" id="avatar">و</div>
+          <div>
+            <div class="u-name" id="user-name">—</div>
+            <div class="u-role">مدير النظام</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens-units.js"></script>
+<script src="js/screens-crud.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
